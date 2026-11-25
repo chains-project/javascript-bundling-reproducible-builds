@@ -66,14 +66,12 @@ def build_probufjs(d=None):
 
 def build_cz_cli(d=None):
 
-    patch_path = os.path.join(os.path.dirname(
-        __file__), "cz-cli-fixes", "fix.patch")
+    # patch_path = os.path.join(os.path.dirname(
+    #     __file__), "cz-cli-fixes", "fix.patch")
 
     postinstall_patch_path = os.path.join(os.path.dirname(
         __file__), "cz-cli-fixes",
-        #   "babel-plugin-istanbul.patch"
-        #   "i2.patch"
-        "i3.patch"
+          "i3.patch"
     )
 
     repo = {
@@ -89,7 +87,7 @@ def build_cz_cli(d=None):
     #          "localhost/rb-lts-jod:latest",
     # )
 
-    assert os.path.isfile(patch_path)
+    # assert os.path.isfile(patch_path)
 
     if not type(d) is str:
         d = repo["name"]
