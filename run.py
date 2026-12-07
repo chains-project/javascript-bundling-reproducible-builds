@@ -199,8 +199,9 @@ def test_diffoscope(gh_repos=None, diffoscope_subdir="gh_diffoscope", container_
 
                 raise e
 
-        subprocess.run(["rm", "-rf", tmpdir1], check=True)
-        subprocess.run(["rm", "-rf", tmpdir2], check=True)
+        if rmwork:
+            subprocess.run(["rm", "-rf", tmpdir1], check=True)
+            subprocess.run(["rm", "-rf", tmpdir2], check=True)
         # if index > 100:
         #     break
 

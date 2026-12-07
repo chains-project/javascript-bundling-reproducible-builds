@@ -84,6 +84,26 @@ def check_type():
         json.dumps(dirstats)
     )
 
+def artefact_def_compare(is_artefact):
+    fp = "stats.npm.json"
+    fp = "stats.github.json"
+    with open(fp) as f:
+        data = json.load(f)
+
+    dirstats = {}
+    for k in data:
+
+        l = data[k]
+        # print(f"k={k}")
+        for i, p in enumerate(l):
+            # print(p.keys())
+            path = p["path"]
+            print(f"k={k}, keys=\"{p.keys()}\"")
+        
+    print(
+        json.dumps(dirstats)
+    )
+
 
 def get_stats():
     fp = "stats.npm.json"
@@ -108,8 +128,9 @@ def get_stats():
 
 
 def main():
-    check_type()
+    # check_type()
     # get_stats()
+    artefact_def_compare(lambda x:True)
 
 
 if __name__ == "__main__":
